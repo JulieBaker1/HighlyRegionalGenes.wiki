@@ -5,7 +5,7 @@ output: html_document
 ---
 
 The code below can be obtained from [HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The method can be recognize as a alternative for the **HighlyVarationalgene()** feature-selection method in Seurat.
-
+![](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
 ## Installation
 the package can be installed directly from the github.
 ```{r eval=FALSE}
