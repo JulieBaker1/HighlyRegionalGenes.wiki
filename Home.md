@@ -52,8 +52,9 @@ are also recommended.
     ElbowPlot(pbmc)
 
 ![](C:/Users/wyh/AppData/Local/Temp/RtmpwXj7Bx/preview-c3507f0657f5.dir/Tutorial_files/figure-markdown_strict/unnamed-chunk-3-1.png)
-![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
-\#\# Step3: Identification of highly regional features
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
+
+## Step3: Identification of highly regional features
 
 To ensure our neighborhood relationship is accurate, we use newly found
 features to construct SNN again and again until the overlap between the
@@ -81,4 +82,4 @@ example:
 
 ![](C:/Users/wyh/AppData/Local/Temp/RtmpwXj7Bx/preview-c3507f0657f5.dir/Tutorial_files/figure-markdown_strict/unnamed-chunk-4-1.png)
 
-![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/featureplot.png)
