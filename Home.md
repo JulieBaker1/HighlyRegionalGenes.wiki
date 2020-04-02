@@ -1,62 +1,84 @@
-Welcome to the HighlyRegionalGenes wiki!
----
-title: "HighlyRegionalGenes - Guided Tutorial"
-output: html_document
----
+Introduction
+============
 
-The code below can be obtained from [HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The method can be recognize as a alternative for the **HighlyVarationalgene()** feature-selection method in Seurat.
-![](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
-## Installation
+Select genes that have biological significance is useful for downstream
+analysis.Here we bring up a feature selection method called
+`HighlyRegionalGenes`which identify genes with regional patterns.The
+method mainly contains three steps:
+
+-   construct SNN
+-   calculate score and rank genes
+-   select the regional distributed genes
+
+We use iteration to make the SNN more precise.Below is the workflow.
+
+![workflow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+
+The code below can be obtained from
+[HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The
+method can be recognize as a alternative for the
+`HighlyVarationalgene()` feature-selection method in Seurat.
+
+Installation
+------------
+
 the package can be installed directly from the github.
-```{r eval=FALSE}
-install.packages("devtools")
-library(devtools)
-install_github("JulieBaker1/HighlyRegionalGenes")
-```
 
-## Step1:Load library
-```{r warning=FALSE}
-library(Seurat)
-library(HighlyRegionalGenes)
-```
+    install.packages("devtools")
+    library(devtools)
+    install_github("JulieBaker1/HighlyRegionalGenes")
 
-## Step2:Run pca
-Our idea is based on the cell neighborhood relationship. If an neighborhood relationship can't be obtained in advance, we should first run PCA used to construct neighborhood relationship(SNN in our method), otherwise, this step can be ignored.Notably, besides all the genes to run PCA, the genes find by Seurat's HighlyVariablegenes() function or genes you think are beneficial to construct neighborhood relationship are also recommended.
-```{r warning=FALSE,verbose=FALSE}
-pbmc=readRDS("pbmc.rds")
-all.genes=rownames(pbmc)
-pbmc=ScaleData(pbmc,features=all.genes,verbose = FALSE)
-pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
-ElbowPlot(pbmc)
-```
+Step1:Load library
+------------------
 
-## Step3: Identification of highly regional features
+    library(Seurat)
+    library(HighlyRegionalGenes)
 
-To ensure our neighborhood relationship is accurate, we use newly found features to construct SNN again and again until the overlap between the newly found features and the previous features comes to overlap_stop, 0.75 by default. If you pursue efficiency and don't want the iteration, just set overlap_stop 0. You can find specific details [here]().
+Step2:Run pca
+-------------
+
+Our idea is based on the cell neighborhood relationship. If an
+neighborhood relationship can’t be obtained in advance, we should first
+run PCA used to construct neighborhood relationship(SNN in our method),
+otherwise, this step can be ignored.Notably, besides all the genes to
+run PCA, the genes find by Seurat’s HighlyVariablegenes() function or
+genes you think are beneficial to construct neighborhood relationship
+are also recommended.
+
+    pbmc=readRDS("pbmc.rds")
+    all.genes=rownames(pbmc)
+    pbmc=ScaleData(pbmc,features=all.genes,verbose = FALSE)
+    pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
+    ElbowPlot(pbmc)
+
+![](C:/Users/wyh/AppData/Local/Temp/RtmpwXj7Bx/preview-c3507f0657f5.dir/Tutorial_files/figure-markdown_strict/unnamed-chunk-3-1.png)
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+\#\# Step3: Identification of highly regional features
+
+To ensure our neighborhood relationship is accurate, we use newly found
+features to construct SNN again and again until the overlap between the
+newly found features and the previous features comes to overlap\_stop,
+0.75 by default. If you pursue efficiency and don’t want the iteration,
+just set overlap\_stop 0. You can find specific details [here]().
 
 the parameter that user can define.
 
-* an Seurat object
-* dims:the dimentions of PCA  used to construct SNN.(10 by default)
-* nfeatures:the number of features for downstream analysis.(2000 by default)
-* overlap_stop:when the overlap come to this number, iterate will stop.(0.75 by default)
-* snn:the neighborhood relationship that is calculated in advance.
+-   an Seurat object
+-   dims:the dimentions of PCA used to construct SNN.(10 by default)
+-   nfeatures:the number of features for downstream analysis.(2000 by
+    default)
+-   overlap\_stop:when the overlap come to this number, iterate will
+    stop.(0.75 by default)
+-   snn:the neighborhood relationship that is calculated in advance.
 
 example:
-```{r}
-pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99)
-# Identify the 10 most highly regional genes
-top10 <- head(VariableFeatures(pbmc), 10)
-# the featureplot of the 2 most highly regional genes
-FeaturePlot(pbmc,head(VariableFeatures(pbmc), 2))
-```
 
+    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99,verbose = FALSE)
+    # Identify the 10 most highly regional genes
+    top10 <- head(RegionalGenes(pbmc), 10)
+    # the featureplot of the 2 most highly regional genes
+    FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
 
+![](C:/Users/wyh/AppData/Local/Temp/RtmpwXj7Bx/preview-c3507f0657f5.dir/Tutorial_files/figure-markdown_strict/unnamed-chunk-4-1.png)
 
-
-
-
-
-
-
-
+![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
