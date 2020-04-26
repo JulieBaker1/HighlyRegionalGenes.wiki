@@ -59,7 +59,9 @@ are also recommended.
     ElbowPlot(pbmc)
 
 ![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
-\#\# Step3: Identification of highly regional features
+
+Step3: Identification of highly regional features
+-------------------------------------------------
 
 To ensure our neighborhood relationship is accurate, we use newly found
 features to construct SNN again and again until the overlap between the
