@@ -74,7 +74,7 @@ the parameter that user can define.
 
 example:
 
-    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99,verbose = FALSE)
+    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99)
     # Identify the 10 most highly regional genes
     top10 <- head(RegionalGenes(pbmc), 10)
     # the featureplot of the 2 most highly regional genes
