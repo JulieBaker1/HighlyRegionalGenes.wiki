@@ -12,7 +12,7 @@ method mainly contains three steps:
 
 We use iteration to make the SNN more precise.Below is the workflow.
 
-![workflow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+![workflow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/workflow.png)
 
 The code below can be obtained from
 [HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The
@@ -58,7 +58,7 @@ are also recommended.
     pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
     ElbowPlot(pbmc)
 
-![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
 \#\# Step3: Identification of highly regional features
 
 To ensure our neighborhood relationship is accurate, we use newly found
@@ -85,4 +85,4 @@ example:
     # the featureplot of the 2 most highly regional genes
     FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
 
-![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/featureplot.png)
