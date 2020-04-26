@@ -32,7 +32,8 @@ Quick start
 -----------
 
 Here, we provide an example data of pbmc from 10X Genomics. Users can
-run following scripts to understand the workflow of HighlyRegionalGenes.
+download it and run following scripts to understand the workflow of
+HighlyRegionalGenes.
 
 Step1:Load library
 ------------------
@@ -51,11 +52,13 @@ run PCA, the genes find by Seurat’s HighlyVariablegenes() function or
 genes you think are beneficial to construct neighborhood relationship
 are also recommended.
 
-    data("pbmc",package = "HighlyRegionalGenes")
-    force(pbmc)
+    # load the data
+    pbmc=readRDS("pbmc.rds")
+    # provide the features that used to run PCA.
     all.genes=rownames(pbmc)
     pbmc=ScaleData(pbmc,features=all.genes,verbose = FALSE)
     pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
+    # provide the dimensions used to construct SNN.
     ElbowPlot(pbmc)
 
 ![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
@@ -81,8 +84,11 @@ the parameter that user can define.
 
 example:
 
-    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99)
-    # Identify the 10 most highly regional genes
+    # find regional distributed genes
+    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.95)
+    # get the regional distributed genes
+    regionalgenes=RegionalGenes(pbmc)
+    # identify the 10 most highly regional genes
     top10 <- head(RegionalGenes(pbmc), 10)
     # the featureplot of the 2 most highly regional genes
     FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
