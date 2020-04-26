@@ -58,7 +58,7 @@ are also recommended.
     all.genes=rownames(pbmc)
     pbmc=ScaleData(pbmc,features=all.genes,verbose = FALSE)
     pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
-    # provide the dimensions used to construct SNN.
+    # get the dimensions used to construct SNN.
     ElbowPlot(pbmc)
 
 ![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
