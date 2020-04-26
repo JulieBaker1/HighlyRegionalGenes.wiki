@@ -28,6 +28,12 @@ the package can be installed directly from the github.
     library(devtools)
     install_github("JulieBaker1/HighlyRegionalGenes")
 
+Quick start
+-----------
+
+Here, we provide an example data of pbmc from 10X Genomics. Users can
+run following scripts to understand the workflow of HighlyRegionalGenes.
+
 Step1:Load library
 ------------------
 
@@ -45,16 +51,15 @@ run PCA, the genes find by Seurat’s HighlyVariablegenes() function or
 genes you think are beneficial to construct neighborhood relationship
 are also recommended.
 
-    pbmc=readRDS("pbmc.rds")
+    data("pbmc",package = "HighlyRegionalGenes")
+    force(pbmc)
     all.genes=rownames(pbmc)
     pbmc=ScaleData(pbmc,features=all.genes,verbose = FALSE)
     pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
     ElbowPlot(pbmc)
 
-![](C:/Users/wyh/AppData/Local/Temp/RtmpwXj7Bx/preview-c3507f0657f5.dir/Tutorial_files/figure-markdown_strict/unnamed-chunk-3-1.png)
-![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
-
-## Step3: Identification of highly regional features
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
+\#\# Step3: Identification of highly regional features
 
 To ensure our neighborhood relationship is accurate, we use newly found
 features to construct SNN again and again until the overlap between the
@@ -74,12 +79,10 @@ the parameter that user can define.
 
 example:
 
-    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99)
+    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.99,verbose = FALSE)
     # Identify the 10 most highly regional genes
     top10 <- head(RegionalGenes(pbmc), 10)
     # the featureplot of the 2 most highly regional genes
     FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
 
-![](C:/Users/wyh/AppData/Local/Temp/RtmpwXj7Bx/preview-c3507f0657f5.dir/Tutorial_files/figure-markdown_strict/unnamed-chunk-4-1.png)
-
-![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/featureplot.png)
+![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/61e0650f339ebd15ded6f3ea569ef67.png)
