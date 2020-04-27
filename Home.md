@@ -31,9 +31,10 @@ the package can be installed directly from the github.
 Quick start
 -----------
 
-Here, we provide an example data of pbmc from 10X Genomics. Users can
-download it and run following scripts to understand the workflow of
-HighlyRegionalGenes.
+Here, we provide an example data of
+[pbmc](http://lifeome.net/software/hrg/pbmc.rds) from 10X Genomics.
+Users can download it and run following scripts to understand the
+workflow of HighlyRegionalGenes.
 
 Step1:Load library
 ------------------
