@@ -12,7 +12,7 @@ method mainly contains three steps:
 
 We use iteration to make the SNN more precise.Below is the workflow.
 
-![workflow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/workflow.png)
+![workflow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/figure1.png)
 
 The code below can be obtained from
 [HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The
