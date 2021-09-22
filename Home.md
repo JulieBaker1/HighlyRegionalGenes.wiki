@@ -61,8 +61,8 @@ are also recommended.
     pbmc=RunPCA(pbmc,features=all.genes,verbose = FALSE)
     # get the dimensions used to construct SNN.
     ElbowPlot(pbmc)
-
-![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbowplot.png = 100X100)
+ <img src="https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbowplot.png" width = "300" height = "200" alt="图片名称" align=center />
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbowplot.png)
 
 Step3: Identification of highly regional features
 -------------------------------------------------
