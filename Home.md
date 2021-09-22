@@ -62,7 +62,7 @@ are also recommended.
     # get the dimensions used to construct SNN.
     ElbowPlot(pbmc)
 
-![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbowplot.png)
 
 Step3: Identification of highly regional features
 -------------------------------------------------
