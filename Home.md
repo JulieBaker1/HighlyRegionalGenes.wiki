@@ -12,7 +12,7 @@ method mainly contains three steps:
 
 We use iteration to make the SNN more precise.Below is the workflow.
 
-![figure1.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/figure1.png)
+![workflow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/workflow.png)
 
 The code below can be obtained from
 [HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The
@@ -40,6 +40,9 @@ Step1:Load library
 ------------------
 
     library(Seurat)
+
+    ## Attaching SeuratObject
+
     library(HighlyRegionalGenes)
 
 Step2:Run pca
@@ -62,15 +65,15 @@ are also recommended.
     # get the dimensions used to construct SNN.
     ElbowPlot(pbmc)
 
-![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbowplot.png)
+![elbow.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/elbow.png)
 
-Step3: Calculate gene score 
+Step3: Identification of highly regional features
 -------------------------------------------------
 
 To ensure our neighborhood relationship is accurate, we use newly found
 features to construct SNN again and again until the overlap between the
 newly found features and the previous features comes to overlap\_stop,
-0.75 by default. If you pursue efficiency and don't want the iteration,
+0.75 by default. If you pursue efficiency and don鈥檛 want the iteration,
 just set overlap\_stop 0. You can find specific details [here]().
 
 the parameter that user can define.
@@ -82,36 +85,29 @@ the parameter that user can define.
 -   overlap\_stop:when the overlap come to this number, iterate will
     stop.(0.75 by default)
 -   snn:the neighborhood relationship that is calculated in advance.
--   max_iteration:the max iteration times
--   neigh_num:number of neighbors
+-   max\_iteration:the max iteration times
+-   neigh\_num:number of neighbors
 -   is.save:whether to save intermediate results
 -   dir:the save directory
 
-
 example:
 
-    # find regional distributed genes
-    pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.95)
-    # the featureplot of the 2 most highly regional genes
-    FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
+        # find regional distributed genes
+        pbmc=FindRegionalGenes(pbmc,dims = 1:10,nfeatures = 2000,overlap_stop = 0.95)
+        # the featureplot of the 2 most highly regional genes
+        FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
 
 ![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/featureplot.png)
 
-
 Step4:Choose gene number
---------------------------
+------------------------
 
-We can set gene number manually or detect automatically by finding knee point.
+We can set gene number manually or detect automatically by finding knee
+point.
 
-   # find knee point. If you set gene number manually, you can skip  this step.
-   gene_num = HRG_elbowplot(pbmc)
-   #output
-   reional_gene = RegionalGenes(pbmc,nfeatures = gene_num)
-   # identify the 10 most highly regional genes
-   top10 <- head(RegionalGenes(pbmc), 10)
-   # the featureplot of the 2 most highly regional genes
-   FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
-   
-![score_elbow_plot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/score_elbow_plot.png)
+       # find knee point. If you set gene number manually, you can skip  this step.
+       gene_num = HRG_elbowplot(pbmc)
+       #output
+       reional_gene = RegionalGenes(pbmc,nfeatures = gene_num)
 
-   
+![score\_elbow\_plot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/score_elbow_plot.png)
