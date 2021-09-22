@@ -111,6 +111,7 @@ We can set gene number manually or detect automatically by finding knee point.
    top10 <- head(RegionalGenes(pbmc), 10)
    # the featureplot of the 2 most highly regional genes
    FeaturePlot(pbmc,head(RegionalGenes(pbmc), 2))
+   
 ![score_elbow_plot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/score_elbow_plot.png)
 
    
