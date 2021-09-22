@@ -105,7 +105,7 @@ Step4:Choose gene number
 We can set gene number manually or detect automatically by finding knee
 point.
 
-       # find knee point. If you set gene number manually, you can skip  this step.
+       # detect automatically by finding knee point. If you set gene number manually, you can skip  this step.
        gene_num = HRG_elbowplot(pbmc)
        #output
        reional_gene = RegionalGenes(pbmc,nfeatures = gene_num)
