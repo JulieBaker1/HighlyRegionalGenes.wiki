@@ -76,11 +76,11 @@ just set overlap\_stop 0. You can find specific details [here]().
 
 the parameter that user can define.
 
--   an Seurat object
--   dims:the dimentions of PCA used to construct SNN.(10 by default)
--   nfeatures:the number of features for downstream analysis.(2000 by
+-   obj:An Seurat object
+-   dims:The dimentions of PCA used to construct SNN.(10 by default)
+-   nfeatures:The number of features for downstream analysis.(2000 by
     default)
--   overlap\_stop:when the overlap come to this number, iterate will
+-   overlap\_stop:When the overlap come to this number, iterate will
     stop.(0.75 by default)
 -   snn:the neighborhood relationship that is calculated in advance.
 
