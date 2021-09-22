@@ -98,7 +98,9 @@ example:
 ![featureplot.png](https://github.com/JulieBaker1/HighlyRegionalGenes/blob/master/images/featureplot.png)
 
 
-Step4:Choose gene number 
+Step4:Choose gene number
+--------------------------
+
 We can set gene number manually or detect automatically by finding knee point.
 
    # find knee point. If you set gene number manually, you can skip  this step.
