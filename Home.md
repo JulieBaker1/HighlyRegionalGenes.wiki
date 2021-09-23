@@ -3,7 +3,7 @@ HighlyRegionalGenes - Guided Tutorial
 ---
 
 
-# Introduction
+## Introduction
 Select genes that have biological significance is useful for downstream analysis.Here we bring up a feature selection method called `HighlyRegionalGenes`which identify genes with regional patterns.The method mainly contains three steps:
   
   * construct SNN
