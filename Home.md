@@ -15,10 +15,6 @@ We use iteration to make the SNN more precise.Below is the workflow.
 
 The code below can be obtained from [HighlyRegionalGenes](https://github.com/JulieBaker1/HighlyRegionalGenes).The method can be recognize as a alternative for the `HighlyVarationalgene()` feature-selection method in Seurat.
 
-
-```{r global_options, include=FALSE}
-knitr::opts_knit$set(warning=FALSE,root.dir = 'D:/postgraduate/feature-selection/data/output',verbose = FALSE)
-```
 # Installation
 the package can be installed directly from the github.
 ```{r eval=FALSE}
