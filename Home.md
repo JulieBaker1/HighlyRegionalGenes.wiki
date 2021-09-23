@@ -54,7 +54,7 @@ ElbowPlot(pbmc)
 
 ## Step3: Identify highly regional features
 
-To ensure our neighborhood relationship is accurate, we use newly found features to construct SNN again and again until the overlap between the newly found features and the previous features comes to overlap_stop, 0.75 by default. If you pursue efficiency and don't want the iteration, just set overlap_stop 0. You can find specific details [here]().
+To ensure our neighborhood relationship is accurate, we use newly found features to construct SNN again and again until the overlap between the newly found features and the previous features comes to overlap_stop, 0.75 by default. If you pursue efficiency and don't want the iteration, just set overlap_stop 0.
 
 the parameter that user can define.
 
