@@ -1,6 +1,5 @@
 ---
 title: "HighlyRegionalGenes - Guided Tutorial"
-output: md_document
 ---
 
 
