@@ -3,7 +3,7 @@ HighlyRegionalGenes - Guided Tutorial
 ---
 
 
-## Introduction
+# Introduction
 Select genes that have biological significance is useful for downstream analysis.Here we bring up a feature selection method called `HighlyRegionalGenes`which identify genes with regional patterns.The method mainly contains three steps:
   
   * construct SNN
@@ -20,7 +20,7 @@ The code below can be obtained from [HighlyRegionalGenes](https://github.com/Jul
 ```{r global_options, include=FALSE}
 knitr::opts_knit$set(warning=FALSE,root.dir = 'D:/postgraduate/feature-selection/data/output',verbose = FALSE)
 ```
-## Installation
+# Installation
 the package can be installed directly from the github.
 ```{r eval=FALSE}
 install.packages("devtools")
@@ -28,7 +28,7 @@ library(devtools)
 install_github("JulieBaker1/HighlyRegionalGenes")
 ```
 
-## Quick start
+# Quick start
 Here, we provide an example data of [pbmc](http://lifeome.net/software/hrg/pbmc.rds) from 10X Genomics. Users can download it and run following scripts to understand the workflow of HighlyRegionalGenes.
 
 ## Step1:Load library
