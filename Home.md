@@ -33,7 +33,7 @@ library(HighlyRegionalGenes)
 ```
 
 ## Step2:Run pca
-Our idea is based on the cell neighborhood relationship. If an neighborhood relationship can't be obtained in advance, we should first run PCA used to construct neighborhood relationship(SNN in our method), otherwise, this step can be ignored.Notably, besides all the genes to run PCA, the genes find by Seurat's HighlyVariablegenes() function or genes you think are beneficial to construct neighborhood relationship are also recommended.
+Our idea is based on the cell neighborhood relationship. If an neighborhood relationship can't be obtained in advance, we should first run PCA to construct neighborhood relationship(SNN in our method), otherwise, this step can be ignored.Notably, besides all the genes to run PCA, the genes find by Seurat's HighlyVariablegenes() function or genes you think are beneficial to construct neighborhood relationship are also recommended.
 ```{r warning=FALSE,verbose=FALSE,eval=FALSE}
 # load the data
 pbmc=readRDS("pbmc.rds")
